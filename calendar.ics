@@ -1,0 +1,40 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Opportunity Radar//GHW Open Source Week//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:gsoc-2027@opportunity-radar
+DTSTAMP:20261206T180000Z
+DTSTART;VALUE=DATE:20270301
+SUMMARY:Google Summer of Code - contributor applications open (~March 2027, check official page)
+URL:https://summerofcode.withgoogle.com
+END:VEVENT
+BEGIN:VEVENT
+UID:outreachy-2027a@opportunity-radar
+DTSTAMP:20261206T180000Z
+DTSTART;VALUE=DATE:20270201
+SUMMARY:Outreachy - applications open (~February cohort, check official page)
+URL:https://www.outreachy.org
+END:VEVENT
+BEGIN:VEVENT
+UID:imaginecup-2027@opportunity-radar
+DTSTAMP:20261206T180000Z
+DTSTART;VALUE=DATE:20270131
+SUMMARY:Microsoft Imagine Cup 2027 - submissions due early 2027 (check official page)
+URL:https://imaginecup.microsoft.com
+END:VEVENT
+BEGIN:VEVENT
+UID:seasonofdocs-2027@opportunity-radar
+DTSTAMP:20261206T180000Z
+DTSTART;VALUE=DATE:20270201
+SUMMARY:Google Season of Docs - organisation applications open (~February, check official page)
+URL:https://developers.google.com/season-of-docs
+END:VEVENT
+BEGIN:VEVENT
+UID:hacktoberfest-2027@opportunity-radar
+DTSTAMP:20261206T180000Z
+DTSTART;VALUE=DATE:20271001
+SUMMARY:Hacktoberfest 2027 begins (October, annual)
+URL:https://hacktoberfest.com
+END:VEVENT
+END:VCALENDAR

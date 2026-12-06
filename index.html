@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Opportunity Radar — Student Tech Opportunities</title>
+<style>
+  :root { color-scheme: dark; }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #0b1020; color: #e5e9f2; padding: 28px 18px 48px;
+  }
+  .wrap { max-width: 1080px; margin: 0 auto; }
+  h1 { font-size: 1.9rem; }
+  h1 .radar { color: #38bdf8; }
+  .sub { color: #93a0b8; margin: 8px 0 20px; line-height: 1.55; }
+  .tools { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 18px; }
+  input[type=search] {
+    flex: 1; min-width: 220px; background: #131b31; border: 1px solid #2a3a5f; color: #e5e9f2;
+    padding: 12px 14px; border-radius: 10px; font-size: .95rem;
+  }
+  select {
+    background: #131b31; border: 1px solid #2a3a5f; color: #e5e9f2;
+    padding: 12px; border-radius: 10px; font-size: .95rem;
+  }
+  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 14px; }
+  .card {
+    background: #121a2e; border: 1px solid #243354; border-radius: 14px; padding: 18px;
+    display: flex; flex-direction: column; gap: 8px;
+  }
+  .card:hover { border-color: #38bdf8; }
+  .src { align-self: flex-start; background: #1d2c4d; color: #9fd8f7; font-size: .72rem;
+    padding: 3px 9px; border-radius: 99px; text-transform: uppercase; letter-spacing: .6px; }
+  .card h2 { font-size: 1.08rem; }
+  .card p { color: #aab6cc; font-size: .9rem; line-height: 1.5; flex: 1; }
+  .meta { font-size: .82rem; color: #8fa1c0; line-height: 1.6; }
+  .meta strong { color: #e5e9f2; }
+  .card a {
+    color: #38bdf8; text-decoration: none; font-weight: 600; font-size: .9rem;
+  }
+  .card a:hover { text-decoration: underline; }
+  .count { color: #93a0b8; font-size: .85rem; margin-bottom: 12px; }
+  footer { margin-top: 26px; color: #5f6f8c; font-size: .8rem; text-align: center; line-height: 1.6; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>📡 Opportunity <span class="radar">Radar</span></h1>
+  <p class="sub">A searchable database of real opportunities for students and new developers —
+  fellowships, internships, competitions and programs from organisations like Google, MLH,
+  Microsoft, GitHub and the Linux Foundation. Built for MLH Global Hack Week: Open Source Week
+  (Challenge 5 — Campus Opportunities Database). Data also lives in
+  <strong>opportunities.csv</strong>; key dates are in <strong>calendar.ics</strong> — import it
+  into any calendar app. Always confirm deadlines on the official page.</p>
+
+  <div class="tools">
+    <input type="search" id="q" placeholder="Search opportunities… (e.g. internship, paid, high school)">
+    <select id="src"><option value="">All sources</option></select>
+  </div>
+
+  <p class="count" id="count"></p>
+  <div class="grid" id="grid"></div>
+
+  <footer>13 opportunities · 11 sources · MIT License · Deadlines marked "~" or "rolling" are
+  annual-cycle estimates — the official page is the source of truth.</footer>
+</div>
+
+<script>
+const DATA = [
+ ["Google Summer of Code","Google","Paid remote program introducing new contributors to open source development with a mentor organisation","Contributor applications open ~March 2027 (annual) - see official page","https://summerofcode.withgoogle.com","18+, new to open source or student"],
+ ["MLH Fellowship","MLH","12-week remote fellowship: work on real open-source projects in a pod with mentorship","Rolling applications - cohorts start through the year","https://fellowship.mlh.io","Students and early-career developers worldwide"],
+ ["Outreachy","Outreachy","Paid remote internships in open source for people from underrepresented groups","Applications open ~February and ~August each year","https://www.outreachy.org","Underrepresented groups in tech, 18+"],
+ ["GitHub Student Developer Pack","GitHub Education","Free developer tools (domains, cloud credits, pro accounts) for students","Rolling - apply any time","https://education.github.com/pack","Enrolled students aged 13+ with school email"],
+ ["Microsoft Imagine Cup 2027","Microsoft","Global student technology competition - build a solution and pitch it","Registration open - submissions due early 2027","https://imaginecup.microsoft.com","Enrolled students aged 16+"],
+ ["Hack Club","Hack Club","Free community and programs where teenagers learn to code by building projects","Ongoing - join any time","https://hackclub.com","High school students"],
+ ["Google Season of Docs","Google","Program pairing technical writers with open-source organisations to improve documentation","Annual - organisation applications open ~February","https://developers.google.com/season-of-docs","Technical writers and open-source organisations"],
+ ["Kaggle Competitions","Kaggle","Data science and ML competitions with prizes, run year-round","Rolling - each competition has its own deadline","https://www.kaggle.com/competitions","Anyone with a free Kaggle account"],
+ ["Devpost Hackathons","Devpost","Directory of online and in-person hackathons with prizes and sponsor challenges","Rolling - each hackathon has its own deadline","https://devpost.com/hackathons","Varies by event - many are open to all"],
+ ["MLH Global Hack Week","MLH","Week-long virtual events with daily challenges, workshops and swag - a new theme every month","Monthly - next week announced on the site","https://ghw.mlh.io","Anyone - free, virtual"],
+ ["Hacktoberfest","DigitalOcean","Month-long celebration of open source: merged PRs in October earn rewards","Every October (annual)","https://hacktoberfest.com","Anyone with a GitHub or GitLab account"],
+ ["LFX Mentorship","Linux Foundation","Paid mentorships working on Linux Foundation open-source projects","Rolling - three cohorts per year","https://lfx.linuxfoundation.org","18+, varies by project"],
+ ["Microsoft Learn Student Ambassadors","Microsoft","Community leadership program for students who teach peers about technology","Applications open quarterly","https://studentambassadors.microsoft.com","Enrolled students aged 16+"]
+];
+const grid = document.getElementById('grid'), q = document.getElementById('q'),
+      src = document.getElementById('src'), count = document.getElementById('count');
+[...new Set(DATA.map(d => d[1]))].sort().forEach(s => {
+  const o = document.createElement('option'); o.value = s; o.textContent = s; src.appendChild(o);
+});
+function render() {
+  const term = q.value.toLowerCase(), s = src.value;
+  const rows = DATA.filter(d =>
+    (!s || d[1] === s) &&
+    d.join(' ').toLowerCase().includes(term));
+  count.textContent = 'Showing ' + rows.length + ' of ' + DATA.length + ' opportunities';
+  grid.innerHTML = rows.map(d =>
+    '<article class="card"><span class="src">' + d[1] + '</span><h2>' + d[0] + '</h2><p>' + d[2] +
+    '</p><div class="meta"><strong>Deadline:</strong> ' + d[3] +
+    '<br><strong>Eligibility:</strong> ' + d[5] +
+    '</div><a href="' + d[4] + '" target="_blank" rel="noopener">Official page →</a></article>'
+  ).join('') || '<p>No opportunities match your search.</p>';
+}
+q.addEventListener('input', render);
+src.addEventListener('change', render);
+render();
+</script>
+</body>
+</html>
